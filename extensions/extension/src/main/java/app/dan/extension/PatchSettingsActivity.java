@@ -77,6 +77,9 @@ public final class PatchSettingsActivity extends Activity {
                 "Chặn telemetry",
                 "Không gửi sự kiện phân tích và marketing (Firebase Analytics, ECS/CTS của Chợ Tốt, "
                         + "Airbridge, Facebook, Google Tag Manager). Không ảnh hưởng đăng nhập và chống gian lận."));
+        root.addView(toggle(PatchSettings.KEY_CLEAN_SHARE_LINKS, true,
+                "Link chia sẻ sạch",
+                "Bỏ utm_*, fbclid và các tham số theo dõi khỏi link khi chia sẻ hoặc sao chép. Link tin đăng còn dạng chotot.com/<mã tin>.htm."));
         root.addView(toggle(PatchSettings.KEY_NO_CRASH_REPORTS, true,
                 "Không gửi báo cáo crash",
                 "Tắt Crashlytics. Báo cáo crash có kèm mã tài khoản và họ tên."));
