@@ -6,25 +6,20 @@ private const val PERSONALIZED_VM =
     "Lcom/chotot/vn/sd/features/homepage/viewmodel/HomePagePersonalizedAdListViewModel;"
 
 // Navigation arguments of the ad detail screen. Built on every ad open.
-// 13 registers / 13 ins: p1 = adId (v1), p4 = listId (v4).
+// 5.58.0 takes 12 arguments, 5.59.0 dropped the 5th String (11 arguments). Both keep
+// adId at p1 (String) and listId at p4 (Long), so match on those instead of the full list.
 object AdViewParamsConstructorFingerprint : Fingerprint(
     definingClass = "Lcom/chotot/vn/feature_adview/presentation/host/AdViewParams;",
     name = "<init>",
     returnType = "V",
-    parameters = listOf(
-        "Ljava/lang/String;",
-        "Lcom/chotot/vn/feature_adview/shared/domain/Vertical;",
-        "Ljava/lang/String;",
-        "Ljava/lang/Long;",
-        "Ljava/lang/String;",
-        "Ljava/lang/Integer;",
-        "Z",
-        "Ljava/lang/String;",
-        "Ljava/lang/String;",
-        "Ljava/lang/String;",
-        "Ljava/util/Map;",
-        "Lcom/chotot/vn/feature_adview/shared/presentation/AdViewSeed;",
-    ),
+    custom = { method, _ ->
+        val params = method.parameterTypes.map { it.toString() }
+        params.size >= 11 &&
+            params[0] == "Ljava/lang/String;" &&
+            params[1] == "Lcom/chotot/vn/feature_adview/shared/domain/Vertical;" &&
+            params[3] == "Ljava/lang/Long;" &&
+            params.last() == "Lcom/chotot/vn/feature_adview/shared/presentation/AdViewSeed;"
+    },
 )
 
 // GET api-uni-ads/{scope}/ads/recommendations?limit&offset&exclude_list_ids&region_v2&category
