@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0** (`main`) · **10 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.1.0-dev.1** (`dev`) · **11 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -10,6 +10,7 @@
 
 | Patch | Details |
 |---|---|
+| **Clean share links** | Removes tracking parameters (utm_*, fbclid, ...) from links the app shares or copies. Ad links become https://www.chotot.com/&lt;id&gt;.htm. Switchable in 'Cài đặt patch'. |
 | **Customize bottom navigation** | Lets you hide bottom navigation tabs (except Home) in the 'Cài đặt patch' shortcut. |
 | **Dark mode** | Adds a dark mode using Android Force Dark. Choose Off / Follow system / Always in the 'Cài đặt patch' shortcut. |
 | **Disable Firebase Performance Monitoring** | Turns off Firebase Performance traces (network request and screen frame instrumentation) and its logcat output, which is enabled in the release build. |
