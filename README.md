@@ -33,22 +33,11 @@ Supply your own APK, pulled from your own device (`adb shell pm path com.chotot.
 ## Patches
 
 <!-- PATCHES_START -->
+> **[v1.0.0](https://github.com/dangleh/chotot-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**10 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
-| Patch | Default | Description |
-|---|---|---|
-| Hide ads | ✅ | Blocks Google Ad Manager banners, native and interstitial ads, and in-feed ad slots |
-| Skip Google Ads SDK initialization | ✅ | Does not initialize the ads SDK while ads are hidden |
-| Disable Firebase Performance Monitoring | ✅ | Turns off Firebase Performance traces and their logcat output |
-| Disable home feed video autoplay | ✅ | Stops video/GIF autoplay while scrolling the home feed |
-| Customize bottom navigation | ✅ | Hide any bottom navigation tab except Home |
-| Dark mode | ✅ | Force Dark based dark theme: off / follow system / always |
-| Patch settings in Account menu | ✅ | Adds the patch settings entry to Account → Other |
-| Hide floating buttons | ✅ | Hides the floating rewards and Jobs buttons |
-| Hide viewed ads | ✅ | Keeps ads you already opened out of the personalized home feed |
-| Remove telemetry | ✅ | Stops analytics, attribution and crash-report uploads |
-
-Tested app version: **5.58.0**.
-
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**Cho Tot**](PATCHES.md#cho-tot-comchototvn) | 10 | `5.58.0` | [`com.chotot.vn`](https://play.google.com/store/apps/details?id=com.chotot.vn) |
 <!-- PATCHES_END -->
 
 Design notes and hook points: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
