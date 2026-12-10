@@ -1,3 +1,9 @@
+## [1.1.1-dev.1](https://github.com/dangleh/chotot-patches/compare/v1.1.0...v1.1.1-dev.1) (2026-12-10)
+
+### 🚀 Updated App Support
+
+* Support Cho Tot 5.59.0 ([a590382](https://github.com/dangleh/chotot-patches/commit/a5903827ef5ddfe8b00bc1f03166626b0ea7ba5a))
+
 ## [1.1.0](https://github.com/dangleh/chotot-patches/compare/v1.0.0...v1.1.0) (2026-12-10)
 
 ### ✨ New Features
