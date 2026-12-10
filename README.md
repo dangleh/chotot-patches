@@ -68,6 +68,10 @@ Releases are fully automated:
 
 Donations are voluntary and do not unlock anything. See [.donate/donate.md](.donate/donate.md).
 
+## Contact
+
+Telegram: [@drdanfr](https://t.me/drdanfr). Please use [GitHub issues](https://github.com/dangleh/chotot-patches/issues) for bug reports and feature requests.
+
 ## Tiếng Việt
 
 Bộ patch cho app Chợ Tốt dùng với Morphe: chặn quảng cáo và telemetry, tối ưu cho máy yếu, dark mode, tuỳ chỉnh thanh điều hướng, ẩn tin đã xem. Mọi tính năng bật/tắt trong *Tài khoản → Khác → Cài đặt patch*. Không mở khoá tính năng trả phí và không can thiệp thanh toán hay chống gian lận.
