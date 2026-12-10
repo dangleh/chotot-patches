@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-10T05:23:56",
-  "description": "## 1.0.0 (2026-12-10)\n\n### ✨ New Features\n\n* Initial release of Cho Tot 5.58.0 patches ([1f8d1cd](https://github.com/dangleh/chotot-patches/commit/1f8d1cd82c7d5b3e72fb964c19ffc70d65a27b45))",
-  "download_url": "https://github.com/dangleh/chotot-patches/releases/download/v1.0.0/patches-1.0.0.mpp",
+  "created_at": "2026-12-10T06:19:32",
+  "description": "## [1.1.0-dev.2](https://github.com/dangleh/chotot-patches/compare/v1.1.0-dev.1...v1.1.0-dev.2) (2026-12-10)\n\n### ✨ New Features\n\n* Show donation QR in app and tighten settings copy ([c9cd293](https://github.com/dangleh/chotot-patches/commit/c9cd293f0ba3acf1cb53f9d02d9c959513c570a5))",
+  "download_url": "https://github.com/dangleh/chotot-patches/releases/download/v1.1.0-dev.2/patches-1.1.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.0.0",
+  "version": "1.1.0-dev.2",
   "public_key": "ugdeL+g4cE6l+3KaHui6/s6Ny7roPi3R15jnDm6KdQY="
 }

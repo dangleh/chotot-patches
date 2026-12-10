@@ -22,6 +22,7 @@ public final class PatchSettings {
     static final String KEY_DARK_MODE = "dark_mode";
     static final String KEY_NO_TELEMETRY = "no_telemetry";
     static final String KEY_NO_CRASH_REPORTS = "no_crash_reports";
+    static final String KEY_CLEAN_SHARE_LINKS = "clean_share_links";
     static final String KEY_HIDE_FLOATING = "hide_floating_buttons";
     static final String KEY_HIDE_VIEWED = "hide_viewed";
     static final String KEY_RECORD_OPENED = "viewed_record_opened";
