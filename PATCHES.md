@@ -1,12 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.1.0** (`main`) · **11 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.1.1-dev.1** (`dev`) · **11 patches** across **1 app** · back to [README](README.md)
 
 ---
 
 ## Cho Tot (com.chotot.vn)
 
-**Supported versions:** `5.58.0`
+**Supported versions:** `5.58.0` `5.59.0`
 
 | Patch | Details |
 |---|---|

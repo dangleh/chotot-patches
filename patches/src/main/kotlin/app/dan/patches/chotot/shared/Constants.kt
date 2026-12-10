@@ -11,8 +11,8 @@ object Constants {
         apkFileType = ApkFileType.APK,
         appIconColor = 0xFFBA00,
         targets = listOf(
-            // Version these patches were written against.
             AppTarget(version = "5.58.0"),
+            AppTarget(version = "5.59.0"),
         )
     )
 }
