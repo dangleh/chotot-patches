@@ -52,17 +52,13 @@ These patches do **not**:
 
 ## Building
 
-Requirements: JDK 21 and the Android SDK (`local.properties` with `sdk.dir=...`).
+Requires JDK 21 and the Android SDK.
 
 ```sh
-./gradlew buildAndroid      # → patches/build/libs/patches-<version>.mpp
+./gradlew buildAndroid
 ```
 
-Releases are fully automated:
-
-- Commits follow [Conventional Commits](https://www.conventionalcommits.org). `dev` publishes pre-releases, `main` publishes stable releases via [semantic-release](.releaserc). Do not edit `CHANGELOG.md`, `patches-list.json` or `patches-bundle.json` by hand.
-- Release files are signed; the public key is [`morphe-signing.pub`](morphe-signing.pub) and the private key lives in the `MORPHE_SIGNING_KEY` Actions secret.
-- [`check_app_version.yml`](.github/workflows/check_app_version.yml) runs daily, compares the Google Play version with the `AppTarget` list in `Constants.kt`, and opens an `app-update` issue when a new version ships.
+Release files are signed with [`morphe-signing.pub`](morphe-signing.pub).
 
 ## Support
 
