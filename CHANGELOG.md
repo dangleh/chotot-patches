@@ -1,3 +1,9 @@
+## [1.1.0-dev.1](https://github.com/dangleh/chotot-patches/compare/v1.0.0...v1.1.0-dev.1) (2026-12-10)
+
+### ✨ New Features
+
+* Add Clean share links patch ([ca52746](https://github.com/dangleh/chotot-patches/commit/ca52746d7ec19bb6fa19076ae3d91e0e29aab3d9))
+
 ## 1.0.0 (2026-12-10)
 
 ### ✨ New Features
