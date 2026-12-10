@@ -1,3 +1,9 @@
+## [1.1.0-dev.2](https://github.com/dangleh/chotot-patches/compare/v1.1.0-dev.1...v1.1.0-dev.2) (2026-12-10)
+
+### ✨ New Features
+
+* Show donation QR in app and tighten settings copy ([c9cd293](https://github.com/dangleh/chotot-patches/commit/c9cd293f0ba3acf1cb53f9d02d9c959513c570a5))
+
 ## [1.1.0-dev.1](https://github.com/dangleh/chotot-patches/compare/v1.0.0...v1.1.0-dev.1) (2026-12-10)
 
 ### ✨ New Features
