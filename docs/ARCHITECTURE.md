@@ -40,6 +40,20 @@ the settings screen without re-patching.
 | Hide viewed ads | Ad detail pager, recommendation repository, page-append coroutine | Records opened ads; adds them to the API's `exclude_list_ids`; filters leftovers on the client and refills short pages |
 | Remove telemetry | Analytics dispatcher, Tag Manager tag providers, Facebook logger, Firebase/Crashlytics collection switches, Airbridge options, manifest flags | Drops events at the client; collection flags default off until the app starts |
 
+## Clean share links
+
+Every call site of `Intent.putExtra(String, String|CharSequence)` and
+`ClipData.newPlainText(...)` in app code (~400 sites) is rewritten from `invoke-virtual` to an
+`invoke-static` extension method with the same registers. The helper only touches
+`Intent.EXTRA_TEXT` and clipboard text:
+
+- Chợ Tốt ad pages (`*.htm` on first-party hosts) lose the whole query and fragment.
+- Other URLs lose known tracking parameters only (`utm_*`, `fbclid`, `gclid`, `af_*`, ...),
+  so functional parameters and deep links keep working.
+- Redirect links (`*.abr.ge`) and referral codes are left untouched.
+
+Facebook's `ShareContent.Builder.setContentUrl(Uri)` is cleaned the same way.
+
 ## Viewed-ads storage
 
 - `list_id → day` map, oldest first, capped at 5,000 entries and 30 days.

@@ -1,21 +1,30 @@
 package app.dan.extension;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Process;
+import android.util.Base64;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
+import android.widget.Toast;
 
 /**
  * Settings screen opened from the launcher shortcut "Cài đặt patch".
@@ -39,30 +48,30 @@ public final class PatchSettingsActivity extends Activity {
         root.addView(header("Quảng cáo"));
         root.addView(toggle(PatchSettings.KEY_HIDE_ADS, true,
                 "Ẩn quảng cáo",
-                "Chặn banner, quảng cáo native và toàn màn hình của Google, bỏ ô quảng cáo chèn trong danh sách tin."));
+                "Banner, quảng cáo toàn màn hình và tin quảng cáo trong danh sách."));
         root.addView(toggle(PatchSettings.KEY_SKIP_ADS_INIT, true,
                 "Không khởi tạo SDK quảng cáo",
-                "Tiết kiệm RAM và CPU lúc mở app. Chỉ có tác dụng khi đang ẩn quảng cáo."));
+                "Mở app nhanh hơn. Cần bật Ẩn quảng cáo."));
 
         root.addView(toggle(PatchSettings.KEY_HIDE_FLOATING, true,
                 "Ẩn nút nổi",
-                "Ẩn nút \"Điểm danh nhận quà\" ở trang chủ và nút nổi ở trang Việc làm."));
+                "Điểm danh nhận quà, Việc làm."));
 
         root.addView(header("Hiệu năng"));
         root.addView(toggle(PatchSettings.KEY_NO_FEED_AUTOPLAY, true,
                 "Tắt tự phát video ở trang chủ",
-                "Cuộn mượt hơn trên máy yếu. Video vẫn phát khi mở chi tiết tin."));
+                "Vẫn phát khi mở chi tiết tin."));
 
-        root.addView(header("Tin đã xem (trang chủ \"Dành cho bạn\")"));
+        root.addView(header("Tin đã xem"));
         root.addView(toggle(PatchSettings.KEY_HIDE_VIEWED, true,
                 "Ẩn tin đã xem",
-                "Không gợi ý lại tin bạn đã mở. Nhớ tối đa 5.000 tin trong 30 ngày."));
+                "Không gợi ý lại tin đã xem ở mục Dành cho bạn."));
         root.addView(toggle(PatchSettings.KEY_RECORD_OPENED, true,
                 "Ghi nhớ tin đã mở",
-                "Lưu tin khi bạn mở trang chi tiết."));
+                "Khi mở chi tiết tin."));
         root.addView(toggle(PatchSettings.KEY_RECORD_SEEN, false,
                 "Ghi nhớ cả tin đã lướt qua",
-                "Tin hiện trên màn hình \"Dành cho bạn\" cũng tính là đã xem. Mạnh tay hơn, feed thay đổi nhanh hơn."));
+                "Tin đã hiện trên màn hình cũng tính là đã xem."));
         Button clearViewed = new Button(this);
         updateClearLabel(clearViewed);
         clearViewed.setOnClickListener(v -> {
@@ -75,43 +84,35 @@ public final class PatchSettingsActivity extends Activity {
         root.addView(header("Quyền riêng tư"));
         root.addView(toggle(PatchSettings.KEY_NO_TELEMETRY, true,
                 "Chặn telemetry",
-                "Không gửi sự kiện phân tích và marketing (Firebase Analytics, ECS/CTS của Chợ Tốt, "
-                        + "Airbridge, Facebook, Google Tag Manager). Không ảnh hưởng đăng nhập và chống gian lận."));
+                "Không gửi dữ liệu phân tích và marketing."));
+        root.addView(toggle(PatchSettings.KEY_CLEAN_SHARE_LINKS, true,
+                "Link chia sẻ sạch",
+                "Bỏ tham số theo dõi khi chia sẻ hoặc sao chép link."));
         root.addView(toggle(PatchSettings.KEY_NO_CRASH_REPORTS, true,
                 "Không gửi báo cáo crash",
-                "Tắt Crashlytics. Báo cáo crash có kèm mã tài khoản và họ tên."));
+                "Tắt Crashlytics."));
 
-        root.addView(header("Thanh điều hướng dưới cùng"));
+        root.addView(header("Thanh điều hướng"));
         root.addView(bottomNavSection());
 
         root.addView(header("Giao diện tối"));
         root.addView(darkModeGroup());
 
         TextView note = new TextView(this);
-        note.setText("Thay đổi có hiệu lực sau khi khởi động lại app.");
+        note.setText("Một số thay đổi cần khởi động lại app.");
         note.setPadding(0, dp(16), 0, dp(8));
         root.addView(note);
 
         Button restart = new Button(this);
-        restart.setText("Khởi động lại Chợ Tốt");
+        restart.setText("Khởi động lại");
         restart.setOnClickListener(v -> restartApp());
         root.addView(restart, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        root.addView(header("Ủng hộ tác giả"));
-        TextView donate = new TextView(this);
-        donate.setText("Bộ patch miễn phí. Nếu thấy hữu ích, bạn có thể ủng hộ qua VietQR (mở trang GitHub).");
-        donate.setPadding(0, dp(4), 0, dp(4));
-        root.addView(donate);
+        root.addView(header("Ủng hộ"));
         Button donateButton = new Button(this);
-        donateButton.setText("Ủng hộ tác giả");
-        donateButton.setOnClickListener(v -> {
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(DONATE_URL)));
-            } catch (Throwable ignored) {
-                // No browser installed: nothing to do.
-            }
-        });
+        donateButton.setText("Ủng hộ tác giả qua VietQR");
+        donateButton.setOnClickListener(v -> showDonateDialog());
         root.addView(donateButton, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -155,7 +156,7 @@ public final class PatchSettingsActivity extends Activity {
         java.util.Set<String> seen = prefs.getStringSet(BottomNavFilter.KEY_SEEN_TABS, java.util.Collections.emptySet());
         if (seen.isEmpty()) {
             TextView empty = new TextView(this);
-            empty.setText("Mở Chợ Tốt một lần để app nhận danh sách tab từ server, rồi quay lại đây.");
+            empty.setText("Mở app một lần để tải danh sách tab.");
             box.addView(empty);
             return box;
         }
@@ -166,7 +167,7 @@ public final class PatchSettingsActivity extends Activity {
             String key = sep < 0 ? entry : entry.substring(0, sep);
             String label = sep < 0 ? entry : entry.substring(sep + 1);
             Switch sw = new Switch(this);
-            sw.setText(label + "  (" + key + ")");
+            sw.setText(label);
             boolean isHome = "home".equals(key);
             java.util.Set<String> hidden = prefs.getStringSet(BottomNavFilter.KEY_HIDDEN_TABS, java.util.Collections.emptySet());
             sw.setChecked(!hidden.contains(key));
@@ -180,7 +181,7 @@ public final class PatchSettingsActivity extends Activity {
             box.addView(sw);
         }
         TextView hint = new TextView(this);
-        hint.setText("Tắt để ẩn tab. Trang chủ luôn hiện. Có hiệu lực sau khi khởi động lại.");
+        hint.setText("Trang chủ luôn hiện.");
         hint.setAlpha(0.7f);
         box.addView(hint);
         return box;
@@ -188,7 +189,7 @@ public final class PatchSettingsActivity extends Activity {
 
     private RadioGroup darkModeGroup() {
         RadioGroup group = new RadioGroup(this);
-        String[] labels = {"Tắt (luôn sáng)", "Theo hệ thống", "Luôn tối"};
+        String[] labels = {"Luôn sáng", "Theo hệ thống", "Luôn tối"};
         int current = PatchSettings.darkMode();
         for (int i = 0; i < labels.length; i++) {
             RadioButton button = new RadioButton(this);
@@ -213,8 +214,53 @@ public final class PatchSettingsActivity extends Activity {
         }).start();
     }
 
-    private static final String DONATE_URL =
-            "https://github.com/dangleh/chotot-patches/blob/main/.donate/donate.md";
+    // VietQR (Napas 247) for the donation account, stored as a 1-bit PNG with one pixel per
+    // module so it can live in the extension without resources. Scaled up with filtering off.
+    private static final String DONATE_QR_PNG = "iVBORw0KGgoAAAANSUhEUgAAAC0AAAAtAQAAAAASYd83AAABKklEQVR42n3QTSiDcRwH8O/v9/y31aZkqadnFy3bSt4O2gEpuYwI5eZmLY67Ti5PcZMsFyW1Qi5yUSQuykGMm1prcrCplfDshef/4Nnj7OL0uX/IAQCLAQD4i6iER8tLp+y5fNrLgO3FpLcKBtIegOGKlnSQ+dx6t6MJq38YLxocOz7lSFEpBY6PrmAOxVxnkq2YX0+BPl0HoeK4cCYfZ7JZdhdHEhsQdqDzY2sV9bfXzYJkO9PuXQPJ8/u5lSZW0pGTAlCLWxPzEkb+Rq1JRafwd6MNX2MV375kWugyciBrXctn+9ColgO5FOSyv5CU/GNErxO68DVP292SnLp/91aQ0fMeigTJLOlCZdRnB1VOMUzl8AIMx+po0cl80NyKQkawdyC+Tf/0/AL72XUuBPzolgAAAABJRU5ErkJggg==";
+    private static final String DONATE_BANK = "MB Bank";
+    private static final String DONATE_HOLDER = "LE HAI DANG";
+    private static final String DONATE_ACCOUNT = "0497615789999";
+
+    private void showDonateDialog() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER_HORIZONTAL);
+        box.setPadding(dp(20), dp(16), dp(20), dp(8));
+
+        try {
+            byte[] png = Base64.decode(DONATE_QR_PNG, Base64.DEFAULT);
+            Bitmap qr = BitmapFactory.decodeByteArray(png, 0, png.length);
+            int size = dp(240);
+            Bitmap scaled = Bitmap.createScaledBitmap(qr, size, size, false);
+            ImageView image = new ImageView(this);
+            image.setImageBitmap(scaled);
+            image.setBackgroundColor(Color.WHITE);
+            box.addView(image, new LinearLayout.LayoutParams(size, size));
+        } catch (Throwable ignored) {
+            // Fall back to the account details below.
+        }
+
+        TextView info = new TextView(this);
+        info.setText("Quét bằng app ngân hàng (VietQR)\n\n"
+                + DONATE_HOLDER + "\n" + DONATE_BANK + " · " + DONATE_ACCOUNT + "");
+        info.setGravity(Gravity.CENTER_HORIZONTAL);
+        info.setTextIsSelectable(true);
+        info.setPadding(0, dp(12), 0, 0);
+        box.addView(info);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Ủng hộ tác giả")
+                .setView(box)
+                .setPositiveButton("Sao chép số TK", (d, w) -> {
+                    ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                    if (cm != null) {
+                        cm.setPrimaryClip(ClipData.newPlainText("account", DONATE_ACCOUNT));
+                        Toast.makeText(this, "Đã sao chép số tài khoản", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("Đóng", null)
+                .show();
+    }
 
     private void restartApp() {
         Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());

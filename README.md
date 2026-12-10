@@ -33,11 +33,11 @@ Supply your own APK, pulled from your own device (`adb shell pm path com.chotot.
 ## Patches
 
 <!-- PATCHES_START -->
-> **[v1.0.0](https://github.com/dangleh/chotot-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**10 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.1.0-dev.2](https://github.com/dangleh/chotot-patches/releases/tag/v1.1.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**11 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Cho Tot**](PATCHES.md#cho-tot-comchototvn) | 10 | `5.58.0` | [`com.chotot.vn`](https://play.google.com/store/apps/details?id=com.chotot.vn) |
+| 1 | [**Cho Tot**](PATCHES.md#cho-tot-comchototvn) | 11 | `5.58.0` | [`com.chotot.vn`](https://play.google.com/store/apps/details?id=com.chotot.vn) |
 <!-- PATCHES_END -->
 
 Design notes and hook points: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -67,6 +67,10 @@ Releases are fully automated:
 ## Support
 
 Donations are voluntary and do not unlock anything. See [.donate/donate.md](.donate/donate.md).
+
+## Contact
+
+Telegram: [@drdanfr](https://t.me/drdanfr). Please use [GitHub issues](https://github.com/dangleh/chotot-patches/issues) for bug reports and feature requests.
 
 ## Tiếng Việt
 
