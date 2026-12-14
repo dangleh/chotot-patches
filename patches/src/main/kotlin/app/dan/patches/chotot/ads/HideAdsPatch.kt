@@ -37,7 +37,7 @@ val hideAdsPatch = bytecodePatch(
             )
         }
 
-        // Loaders with at least one free local register (see PHAN_TICH.md, section 7.1).
+        // Loaders with at least one free local register.
         // AdLoader.loadAd(..) has no free register; it is only used by the in-feed
         // "ad delivery", which is gated below by isAdDeliveryAllowed.
         listOf(
