@@ -8,6 +8,7 @@ Scan with any Vietnamese banking app:
 
 <img src="vietqr.png" alt="VietQR" width="300">
 
+- Bank: **MB Bank**
 - Account holder: **LE HAI DANG**
 - Account number: `0497615789999`
 

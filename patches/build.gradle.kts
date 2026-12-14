@@ -14,9 +14,9 @@ group = "app.dan"
 
 patches {
         about {
-        name = "Dan Chotot Patches"
-        description = "Personal patches for Cho Tot"
-        source = "git@github.com:dangleh/chotot-patches.git"
+        name = "Cho Tot Patches"
+        description = "Chợ Tốt patches for Morphe"
+        source = "https://github.com/dangleh/chotot-patches"
         author = "dan"
         contact = "https://github.com/dangleh/chotot-patches/issues"
         website = "https://github.com/dangleh/chotot-patches"

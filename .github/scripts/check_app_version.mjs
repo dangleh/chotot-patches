@@ -59,7 +59,7 @@ export default async function run({ github, context, core }) {
     '',
     'Checklist:',
     `- [ ] Pull the new APK from a phone (\`adb shell pm path ${PACKAGE}\`), patch it with the current .mpp and check every fingerprint matches`,
-    '- [ ] Re-check register counts of the hooked methods (docs/PHAN_TICH.md lists them)',
+    '- [ ] Re-check register counts of the hooked methods',
     '- [ ] Test on device: ads, bottom nav, dark mode, Account → Khác → Cài đặt patch, viewed ads, floating buttons, telemetry',
     `- [ ] Add \`AppTarget(version = "${latest}")\` to Constants.kt and commit as \`bump: Support Cho Tot ${latest}\``,
   ].join('\n');
